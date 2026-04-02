@@ -1,0 +1,241 @@
+:root {
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --text: #1a1f30;
+  --muted: #657787;
+  --border: #dce4ed;
+  --safe: #c7f0d6;
+  --spam: #ffd6d6;
+  --phishing: #ffebe0;
+  --promotion: #fff3c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.app-container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.app-header p {
+  color: var(--muted);
+  margin: 0.6rem 0 1.4rem;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #eaf2ff;
+  border-color: #a9cdf8;
+}
+
+.email-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.email-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 7px 14px rgba(36, 63, 98, 0.08);
+}
+
+.email-card h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.email-card p {
+  margin: 4px 0;
+  line-height: 1.4;
+  color: #3d4f69;
+}
+
+.email-card .label {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.classify-btn {
+  border: 1px solid #bfd7ed;
+  background: #f4f8ff;
+  color: #1a436d;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.classify-btn:hover {
+  background: #e8f0ff;
+}
+
+.email-card.safe,
+.email-card.not-spam {
+  background: var(--safe);
+}
+.email-card.spam {
+  background: var(--spam);
+}
+.email-card.phishing {
+  background: var(--phishing);
+}
+.email-card.promotional {
+  background: var(--promotion);
+}
+
+.label.not-spam {
+  background: #179b5a;
+  color: #fff;
+}
+.label.spam {
+  background: #be2e2e;
+  color: #fff;
+}
+.label.phishing {
+  background: #dc6f2e;
+  color: #fff;
+}
+.label.promotion {
+  background: #b17c00;
+  color: #fff;
+}
+
+.legend {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border-radius: 999px;
+  margin-right: 8px;
+}
+
+.dot.safe { background: #179b5a; }
+.dot.spam { background: #be2e2e; }
+.dot.phishing { background: #dc6f2e; }
+.dot.promotion { background: #b17c00; }
+
+@media (max-width: 640px) {
+  .app-container {
+    padding: 16px;
+  }
+
+  .filter-btn {
+    padding: 7px 10px;
+    font-size: 0.86rem;
+  }
+}
+
+.quick-check {
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.quick-check textarea {
+  width: 100%;
+  min-height: 80px;
+  margin-top: 8px;
+  border: 1px solid #c8d3df;
+  border-radius: 8px;
+  padding: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.quick-check button {
+  margin-top: 8px;
+  border: none;
+  background: #0d6efd;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quick-check button:hover {
+  background: #0451b9;
+}
+
+.check-result {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.check-result.spam {
+  color: #be2e2e;
+}
+
+.check-result.not-spam {
+  color: #179b5a;
+}
+
+.check-result.phishing {
+  color: #dc6f2e;
+}
+
+.check-result.suspicious {
+  color: #8a5c00;
+}

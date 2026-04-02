@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spam Email Classification</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Spam Email Classification</h1>
+      <p>Review and label incoming messages by spam probability, category, and risk.</p>
+    </header>
+
+    <section class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="not-spam">Not Spam</button>
+      <button class="filter-btn" data-filter="spam">Spam</button>
+      <button class="filter-btn" data-filter="phishing">Phishing</button>
+      <button class="filter-btn" data-filter="promotional">Promotions</button>
+    </section>
+
+    <section class="email-list">
+      <article class="email-card safe" data-type="not-spam">
+        <h2>Project update</h2>
+        <p><strong>From:</strong> team@company.com</p>
+        <p>Monthly sprint notes attached. Please review the suggested backlog items.</p>
+        <span class="label not-spam">Not Spam</span>
+        <div class="actions">
+          <button class="classify-btn" data-target="not-spam">Mark Not Spam</button>
+          <button class="classify-btn" data-target="spam">Mark Spam</button>
+        </div>
+      </article>
+
+      <article class="email-card spam" data-type="spam">
+        <h2>You've won $10,000!</h2>
+        <p><strong>From:</strong> prize@lottery-unreal.com</p>
+        <p>Click this link to claim your reward immediately or lose your prize.</p>
+        <span class="label spam">Spam</span>
+        <div class="actions">
+          <button class="classify-btn" data-target="not-spam">Mark Not Spam</button>
+          <button class="classify-btn" data-target="spam">Mark Spam</button>
+          <button class="classify-btn" data-target="phishing">Mark Phishing</button>
+        </div>
+      </article>
+
+      <article class="email-card phishing" data-type="phishing">
+        <h2>Account Verification Required</h2>
+        <p><strong>From:</strong> security@banking-login.com</p>
+        <p>Your account has been suspended. Verify now using the link to avoid deletion.</p>
+        <span class="label phishing">Phishing</span>
+        <div class="actions">
+          <button class="classify-btn" data-target="not-spam">Mark Not Spam</button>
+          <button class="classify-btn" data-target="spam">Mark Spam</button>
+          <button class="classify-btn" data-target="phishing">Mark Phishing</button>
+        </div>
+      </article>
+
+      <article class="email-card promotional" data-type="promotional">
+        <h2>Huge discount on premium tools</h2>
+        <p><strong>From:</strong> offers@software-shop.com</p>
+        <p>Get 80% off for a limited time. Use code SAVE80 at checkout.</p>
+        <span class="label promotion">Promotion</span>
+        <div class="actions">
+          <button class="classify-btn" data-target="not-spam">Mark Not Spam</button>
+          <button class="classify-btn" data-target="spam">Mark Spam</button>
+          <button class="classify-btn" data-target="promotional">Mark Promotion</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="quick-check">
+      <h3>Quick text checker</h3>
+      <p>Paste an email snippet below and let the model decide.</p>
+      <textarea id="email-input" placeholder="Type email content here..."></textarea>
+      <button id="check-btn">Check for Spam</button>
+      <p id="check-result" class="check-result">Enter content and click check.</p>
+    </section>
+
+    <section class="legend">
+      <h3>Classification legend</h3>
+      <div class="legend-grid">
+        <div><span class="dot safe"></span>Not Spam</div>
+        <div><span class="dot spam"></span>Spam</div>
+        <div><span class="dot phishing"></span>Phishing</div>
+        <div><span class="dot promotion"></span>Promotional</div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
